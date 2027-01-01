@@ -1,0 +1,12 @@
+{
+  "name": "cantonese-pronunciation-lab",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "python3 server.py"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.31.1",
+    "to-jyutping": "^3.1.1"
+  }
+}

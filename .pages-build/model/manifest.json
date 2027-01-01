@@ -1,0 +1,85 @@
+{
+  "modelId": "ctl/wav2vec2-large-xlsr-cantonese",
+  "license": "Apache-2.0",
+  "sizeBytes": 243371675,
+  "parts": [
+    {
+      "file": "part-000.bin",
+      "offset": 0,
+      "sizeBytes": 20000000,
+      "sha256": "f088da8dc7628037bba0658e4716cb0220d4449715172e1e12c7c99f176082f5"
+    },
+    {
+      "file": "part-001.bin",
+      "offset": 20000000,
+      "sizeBytes": 20000000,
+      "sha256": "5e9eaa121c035370e25af031ae4cb48dc8706a6dedaa52ee0d8f934c022e5b19"
+    },
+    {
+      "file": "part-002.bin",
+      "offset": 40000000,
+      "sizeBytes": 20000000,
+      "sha256": "b2430d34b36dcd97cbfe02410be615152cee41298317f15f8d435c81f9041340"
+    },
+    {
+      "file": "part-003.bin",
+      "offset": 60000000,
+      "sizeBytes": 20000000,
+      "sha256": "39f2f84fd933a782d4759211a053a0de39f98a975871d9268797c6998af8f003"
+    },
+    {
+      "file": "part-004.bin",
+      "offset": 80000000,
+      "sizeBytes": 20000000,
+      "sha256": "cd1a2aa09d7426b1dfe00f5dd67632f3777a70fb27aa8ee90e121f52fba0bf57"
+    },
+    {
+      "file": "part-005.bin",
+      "offset": 100000000,
+      "sizeBytes": 20000000,
+      "sha256": "768e08925b796eabd82cf4e1e051e1cc3ca619a10db8e9492933892b128951c4"
+    },
+    {
+      "file": "part-006.bin",
+      "offset": 120000000,
+      "sizeBytes": 20000000,
+      "sha256": "96cb80a52a3d638fd11e3e98d74ba073c843db1c1ee8b66cf24fb01fca6af491"
+    },
+    {
+      "file": "part-007.bin",
+      "offset": 140000000,
+      "sizeBytes": 20000000,
+      "sha256": "f01bfaa5126b5682763fa17e31e4824442d2ac837bef645a17305b7dcd6616ed"
+    },
+    {
+      "file": "part-008.bin",
+      "offset": 160000000,
+      "sizeBytes": 20000000,
+      "sha256": "4ff77cabb33fbd1040163f679af92453f29b907376c55d90100037c52ba30129"
+    },
+    {
+      "file": "part-009.bin",
+      "offset": 180000000,
+      "sizeBytes": 20000000,
+      "sha256": "428ed6f196d2a4a123cf6402c494f793872c75ad455b2d77491dc20e587142e7"
+    },
+    {
+      "file": "part-010.bin",
+      "offset": 200000000,
+      "sizeBytes": 20000000,
+      "sha256": "6b4c742a141fa4a6f64467a6ca1a59580862829850ef78c6a80ecdd1e09a78b2"
+    },
+    {
+      "file": "part-011.bin",
+      "offset": 220000000,
+      "sizeBytes": 20000000,
+      "sha256": "c27acad4bb19a2ae435ee74fa45f29374ed19bc2126d4bcdd3f39273ef96ffc4"
+    },
+    {
+      "file": "part-012.bin",
+      "offset": 240000000,
+      "sizeBytes": 3371675,
+      "sha256": "4ab1873615ef003bd78443a63f27b47c3a97f0943871440fc21f924f1beeb469"
+    }
+  ]
+}

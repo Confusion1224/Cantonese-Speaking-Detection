@@ -1,0 +1,6 @@
+torch>=2.2
+transformers>=4.45,<5
+huggingface_hub>=0.26,<1
+safetensors>=0.4
+soundfile>=0.12
+numpy>=1.26,<3

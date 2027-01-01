@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3fb">
+    <title>粵語發音練習室</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./node_modules/to-jyutping/dist/index.js" defer></script>
+    <script src="./app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#practice" aria-label="粵語發音練習室首頁">
+            <span class="brand-mark" aria-hidden="true">粵</span>
+            <span>粵語發音練習室</span>
+        </a>
+        <nav class="main-nav" aria-label="主選單">
+            <a class="nav-link" href="#practice" data-page="practice">練習</a>
+            <a class="nav-link" href="#runs" data-page="runs">過往練習</a>
+        </nav>
+    </header>
+
+    <main class="shell">
+        <section id="practicePage" class="page" aria-label="粵語發音練習">
+            <div class="practice-layout">
+                <aside class="example-panel" aria-labelledby="examplesHeading">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">開始練習</p>
+                            <h2 id="examplesHeading">選擇例子</h2>
+                        </div>
+                        <button id="toggleCustomExample" class="custom-example-toggle"
+                            type="button" aria-expanded="false" aria-controls="customExampleForm">
+                            ＋ 自選
+                        </button>
+                    </div>
+                    <form id="customExampleForm" class="custom-example-form" hidden>
+                        <label for="customExampleText">中文字</label>
+                        <textarea id="customExampleText" rows="2" autocomplete="off"
+                            spellcheck="false" placeholder="輸入要練習的粵語"></textarea>
+                        <label for="customExampleJyutping">粵拼（可自行修改）</label>
+                        <input id="customExampleJyutping" type="text" autocomplete="off"
+                            spellcheck="false" placeholder="輸入中文字後會自動填入">
+                        <p id="customExampleStatus" class="custom-example-status"
+                            role="status" aria-live="polite"></p>
+                        <div class="custom-example-actions">
+                            <button id="saveCustomExample" class="custom-example-save"
+                                type="submit" disabled>儲存並使用</button>
+                            <button id="cancelCustomExample" class="custom-example-cancel"
+                                type="button">取消</button>
+                        </div>
+                    </form>
+                    <div id="examplesList" class="example-groups"></div>
+                </aside>
+
+                <div class="practice-column">
+                    <section class="practice-card" aria-labelledby="readHeading">
+                        <div class="card-topline">
+                            <div>
+                                <p class="eyebrow">朗讀內容</p>
+                                <h2 id="readHeading">讀出這段粵語</h2>
+                            </div>
+                        </div>
+
+                        <ul id="syllablePreview" class="syllable-preview"
+                            aria-label="讀出內容，粵拼顯示於文字上方"></ul>
+
+                        <div class="record-area">
+                            <div class="record-controls">
+                                <button id="recordButton" class="primary-button" type="button">
+                                    <span class="record-dot" aria-hidden="true"></span>
+                                    開始錄音
+                                </button>
+                                <button id="stopButton" class="secondary-button" type="button" disabled>停止</button>
+                                <span id="recordTimer" aria-live="off"></span>
+                            </div>
+                            <p id="status" class="status" role="status" aria-live="polite">選擇例子後即可開始錄音。</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <p id="modelStatus" class="model-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="resultsPage" class="page" aria-labelledby="resultsHeading" hidden>
+            <header class="results-page-heading">
+                <div>
+                    <p class="eyebrow">練習結果</p>
+                    <h1 id="resultsHeading">今次朗讀結果</h1>
+                </div>
+                <button id="returnFromResults" class="secondary-button" type="button">返回練習</button>
+            </header>
+            <section id="resultsPanel" class="results-card" aria-label="朗讀分析結果">
+                <div class="results-heading">
+                    <div>
+                        <p class="eyebrow">目標讀音</p>
+                        <h2>粵拼與文字</h2>
+                    </div>
+                    <div class="match-score result-match-score" aria-live="polite">
+                        <strong id="resultScore">—</strong>
+                        <span>聲母＋韻母分數</span>
+                        <button id="replayRecordingButton" class="audio-replay-button"
+                            type="button" hidden>重播錄音</button>
+                    </div>
+                </div>
+                <p id="playbackStatus" class="playback-status" role="status" hidden></p>
+                <p id="resultCoverage" class="result-coverage" role="status"
+                    aria-live="polite"></p>
+                <ul id="resultSquares" class="result-squares" aria-label="目標文字及粵拼"></ul>
+                <p id="missingCharacters" class="missing-characters-note" role="status"
+                    aria-live="polite" hidden></p>
+                <p id="recognizedText" class="recognized-text"></p>
+                <section class="selected-analysis" aria-live="polite">
+                    <h2 id="selectedSyllableHeading" class="analysis-heading"></h2>
+                    <div id="analysisDetailGrid"></div>
+                </section>
+                <p class="disclaimer">
+                    上方分數逐項比較模型推測的聲母、韻母與預期讀音；聲調不計分。剔號表示兩項都相符，叉號表示至少一項不符。
+                    問號表示疑似漏讀，不計入發音分數；完成度顯示已配對字數。
+                    下方「聽到」是由字詞後驗機率推算；音高線是錄音的自動估算，聲調線只供參考。
+                    模型未有針對兒童或學習者語音校準。
+                </p>
+                <p id="analysisDataNote" class="history-data-note" role="status" hidden></p>
+                <audio id="playback" preload="metadata" hidden></audio>
+            </section>
+        </section>
+
+        <section id="runsPage" class="page" aria-labelledby="runsHeading" hidden>
+            <header class="page-heading history-heading">
+                <div>
+                    <p class="eyebrow">個人紀錄</p>
+                    <h1 id="runsHeading">過往練習</h1>
+                    <p>查看每次練習的聲母、韻母分數及音節分析。</p>
+                </div>
+                <div class="history-heading-actions">
+                    <span id="runCount" class="run-count">0 次練習</span>
+                    <button id="clearAllRuns" class="clear-all-runs" type="button"
+                        aria-label="刪除所有練習紀錄" disabled>清除全部</button>
+                </div>
+            </header>
+            <section class="history-panel" aria-label="練習紀錄">
+                <p class="history-privacy">紀錄只儲存在這個瀏覽器；不會保存錄音檔。</p>
+                <p id="historyStatus" class="history-status" role="status" aria-live="polite"></p>
+                <div id="historyList" class="history-list"></div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>本機語音分析 · 錄音不會上傳</span>
+        <span>首次使用時會從 Hugging Face 下載公開模型。</span>
+    </footer>
+</body>
+</html>
