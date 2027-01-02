@@ -24,6 +24,8 @@ No Hugging Face account or access approval is required for this model. The app b
 
 The static build performs Jyutping suggestions and speech scoring in the browser. It downloads a 4-bit ONNX model of approximately 243 MB from the published site on first analysis, verifies each model part with SHA-256, and prefers WebGPU with a single-threaded WASM fallback. Recordings are not sent to a server. GitHub Pages can host the model because the build splits it into files smaller than GitHub's per-file limit.
 
+If Android Chrome reports that microphone access was denied, allow microphone access for Chrome in Android **Settings → Apps → Chrome → Permissions**, allow this site in Chrome **Settings → Site settings → Microphone**, and make sure Android's system-wide microphone access is on. Reload the HTTPS page after changing permissions; a website cannot override Android or browser permission settings.
+
 The GitHub Actions workflow publishes the committed `.pages-build/` directory whenever `main` is updated. To publish a new version, rebuild the static site and include the generated directory in the commit (`.pages-build/` is gitignored by default). The repository Pages URL is <https://confusion1224.github.io/Cantonese-Speaking-Detection/>.
 
 Install the optional export dependencies, export the browser model, and build the site:

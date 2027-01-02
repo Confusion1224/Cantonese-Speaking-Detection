@@ -1482,6 +1482,28 @@ function finishRecording() {
     mediaRecorder.stop();
 }
 
+function getMicrophoneErrorMessage(error) {
+    if (!window.isSecureContext) {
+        return '麥克風需要安全連線，請確認使用 HTTPS 網址後重新載入。';
+    }
+    switch (error?.name) {
+        case 'NotAllowedError':
+        case 'PermissionDeniedError':
+            if (/Android/i.test(navigator.userAgent)) {
+                return '麥克風權限遭拒。請到 Android「設定 → 應用程式 → Chrome → 權限 → 麥克風」允許使用；再到 Chrome「設定 → 網站設定 → 麥克風」允許此網站。也請檢查快捷設定中的「麥克風存取」已開啟，然後重新載入頁面。';
+            }
+            return '麥克風權限遭拒。請在瀏覽器網站設定及裝置系統設定中允許此網站使用麥克風，再重新載入頁面。';
+        case 'SecurityError':
+            return '瀏覽器安全設定阻止了麥克風。請直接使用支援的瀏覽器開啟 HTTPS 網站，並檢查瀏覽器及裝置的麥克風權限。';
+        case 'NotFoundError':
+            return '找不到可用的麥克風，請確認手機有可用的麥克風後重試。';
+        case 'NotReadableError':
+            return '麥克風目前無法使用。請關閉其他正在使用麥克風的應用程式，並檢查裝置的麥克風存取設定後重試。';
+        default:
+            return error?.message || '無法使用麥克風，請檢查瀏覽器及手機的麥克風權限。';
+    }
+}
+
 async function startRecording() {
     const browserClient = globalThis.CantoneseBrowserClient;
     if (browserClient?.staticMode && !browserClient.available) {
@@ -1491,6 +1513,10 @@ async function startRecording() {
     const validationError = validateTarget();
     if (validationError) {
         setStatus(validationError, true);
+        return;
+    }
+    if (!window.isSecureContext) {
+        setStatus(getMicrophoneErrorMessage(), true);
         return;
     }
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
@@ -1539,7 +1565,7 @@ async function startRecording() {
         stopTracks();
         setRecordingLocked(false);
         updateRecordAvailability();
-        setStatus(error.message || '無法使用麥克風，請檢查瀏覽器權限。', true);
+        setStatus(getMicrophoneErrorMessage(error), true);
     }
 }
 
